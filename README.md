@@ -5,14 +5,14 @@
 </p>
 
 <p align="center">
-  Bu depo, Mobil Programlama laboratuvarlarında hazırlanan sunum ödevini ve 2–7. haftalara ait React Native uygulamalarını tek bir çalışma alanında toplar.
+  Bu depo, Mobil Programlama laboratuvarlarında hazırlanan sunum ödevini ve 2–8. haftalara ait React Native uygulamalarını tek bir çalışma alanında toplar.
 </p>
 
 ---
 
 ## Hızlı Başlangıç
 
-Ödev 2–7 bağımsız Expo projeleridir. Ödev 1 bir uygulama değil, React ve React Native sunum slaytıdır.
+Ödev 2–8 bağımsız Expo projeleridir. Ödev 1 bir uygulama değil, React ve React Native sunum slaytıdır.
 
 ```bash
 cd Odev2
@@ -30,6 +30,7 @@ Telefon veya emülatör üzerinde uygulama deneyimlerini inceleyebilir, farklı 
 | [5](./Odev5/README.md) | Expo Router Uygulamaları | Üç ekran akışı, dinamik rota, bileşenler |
 | [6](./Odev6/README.md) | Kampüs Market | Arama, ürün detayı, Context API sepet |
 | [7](./Odev7/eticaret-lab/README.md) | MORA Atelier | Ürün API’si, dinamik rota, sepet yönetimi |
+| [8](./Odev8/akilli-kampus/README.md) | Akıllı Kampüs | Fotoğraf, GPS, yerel bildirimler, harita ve istatistikler |
 
 ---
 
@@ -48,6 +49,24 @@ Projelerde lila, krem ve açık mor renklerden oluşan tutarlı bir mobil arayü
 | Kenarlık | `#D8C8E5` |
 
 Ortak yaklaşım; okunabilir kontrast, yumuşak köşe kenarları, küçük etiketler, güçlü başlık hiyerarşisi ve yeniden kullanılabilir bileşenlerden oluşur.
+
+---
+
+# Ödev 1 — React ve React Native Sunumu
+
+**Sunum klasörü:** [Odev1(takim)](./Odev1(takim))
+
+Bu ekip sunumu, React ve React Native kavramlarını ve aralarındaki temel farkları tanıtır.
+
+### İçerik
+
+- React ve React Native kavramları
+- React ile React Native arasındaki temel farklar
+- React bileşen yapısı
+- Mobil kullanıcı arayüzüne genel giriş
+- Sunum dosyası ve takım çalışması çıktısı
+
+[Sunum dosyasını aç](./Odev1(takim)/React%20-%20React%20Native.pptx)
 
 ---
 
@@ -208,23 +227,28 @@ DummyJSON Products API üzerinden ürünleri getiren, ürün detaylarını göst
 
 ---
 
-# Ödev 1 — React ve React Native Sunumu
+# Ödev 8 — Akıllı Kampüs
 
-**Klasör:** [Odev1(takim)](./Odev1(takim))
+**Klasör:** [Odev8/akilli-kampus](./Odev8/akilli-kampus)
 
-Bu ödev uygulamalı bir Expo projesi değil, takım olarak hazırlanan React ve React Native sunumudur.
+Kampüsteki sorunları fotoğraf ve konum bilgisiyle kaydeden, cihazda saklayan ve haritada gösteren mobil uygulama.
 
-### İçerik
+### Öne çıkan özellikler
 
-- React ve React Native kavramları
-- React ile React Native arasındaki temel farklar
-- React bileşen yapısı
-- Mobil kullanıcı arayüzüne genel giriş
-- Sunum dosyası ve takım çalışması çıktısı
+- Kamera veya galeriden fotoğraf ekleme; bildirim ve fotoğrafları cihazda kalıcı saklama
+- GPS koordinatlarını kaydetme ve mümkünse konumu adrese dönüştürme
+- Başlık/açıklama araması, kategori filtreleri ve durum rozetleriyle bildirim listesi
+- Bildirim detayında fotoğraf, açıklama, adres, koordinat ve harita işaretçisi
+- Durumları Beklemede, İşlemde veya Çözüldü olarak güncelleme
+- Kategori renkli Kampüs Haritası ve bildirim istatistik grafikleri
 
-[Sunum dosyasını aç](./Odev1(takim)/React%20-%20React%20Native.pptx)
+### Ekran görüntüsü
 
----
+<p align="center">
+  <img src="./screenshots/odev8.jpeg" alt="Ödev 8 Akıllı Kampüs ana sayfası, bildirim listesi, haritası ve istatistik özeti" width="300">
+</p>
+
+[Odev 8 README](./Odev8/akilli-kampus/README.md) · [Ana sayfa](./Odev8/akilli-kampus/app/index.js)
 
 ## Uygulamaları Çalıştırma
 

@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Akıllı Kampüs",
+    "slug": "akilli-kampus",
+    "version": "1.0.0",
+    "scheme": "akillikampus",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Kampüs sorununa fotoğraf eklemek için kamerayı kullanır.",
+          "photosPermission": "Kampüs sorununa fotoğraf eklemek için seçtiğiniz görsele erişir.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Kampüs bildiriminin konumunu kaydetmek için mevcut konumunuzu kullanır."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
