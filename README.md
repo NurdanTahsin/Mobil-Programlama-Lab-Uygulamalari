@@ -5,21 +5,22 @@
 </p>
 
 <p align="center">
-  Bu depo, Mobil Programlama laboratuvarlarında hazırlanan sunum ödevini ve 2–8. haftalara ait React Native uygulamalarını tek bir çalışma alanında toplar.
+  Bu depo, Mobil Programlama laboratuvarlarında hazırlanan sunum ödevini ve 2–9. haftalara ait React Native uygulamalarını tek bir çalışma alanında toplar.
 </p>
 
 ---
 
 ## Hızlı Başlangıç
 
-Ödev 2–8 bağımsız Expo projeleridir. Ödev 1 bir uygulama değil, React ve React Native sunum slaytıdır.
+Ödev 2–9 bağımsız Expo projeleridir. Ödev 1 bir uygulama değil, React ve React Native sunum slaytıdır.
 
-```bash
-cd Odev2
-npx expo start --clear
+```powershell
+cd .\Odev9\fittrack
+npm install
+npx expo start
 ```
 
-Telefon veya emülatör üzerinde uygulama deneyimlerini inceleyebilir, farklı klasörlere geçerek ödevleri tek tek çalıştırabilirsiniz.
+Expo Go ile terminaldeki QR kodu okutarak uygulamayı telefonda deneyebilirsiniz. Diğer ödevleri kendi klasörlerine geçerek ayrı ayrı çalıştırabilirsiniz.
 
 | Ödev | Uygulama | Ana Konular |
 |---:|---|---|
@@ -31,6 +32,7 @@ Telefon veya emülatör üzerinde uygulama deneyimlerini inceleyebilir, farklı 
 | [6](./Odev6/README.md) | Kampüs Market | Arama, ürün detayı, Context API sepet |
 | [7](./Odev7/eticaret-lab/README.md) | MORA Atelier | Ürün API’si, dinamik rota, sepet yönetimi |
 | [8](./Odev8/akilli-kampus/README.md) | Akıllı Kampüs | Fotoğraf, GPS, yerel bildirimler, harita ve istatistikler |
+| [9](./Odev9/fittrack/README.md) | FitTrack | Aktivite takibi, günlük hedefler, istatistikler ve sensörler |
 
 ---
 
@@ -47,8 +49,13 @@ Projelerde lila, krem ve açık mor renklerden oluşan tutarlı bir mobil arayü
 | Başlık/temalı vurgu | `#60356F` |
 | Birincil mor | `#7C4D9E` |
 | Kenarlık | `#D8C8E5` |
+| Teal vurgu | `#286B63` |
+| Mercan vurgu | `#A04E37` |
+| Kehribar vurgu | `#856015` |
+| Mavi vurgu | `#365F89` |
+| Erik vurgu | `#875078` |
 
-Ortak yaklaşım; okunabilir kontrast, yumuşak köşe kenarları, küçük etiketler, güçlü başlık hiyerarşisi ve yeniden kullanılabilir bileşenlerden oluşur.
+FitTrack, ortak krem-lila-mor paletini bu kontrastlı vurgu renkleriyle genişletir. Ortak yaklaşım; okunabilir kontrast, yumuşak köşe kenarları, küçük etiketler, güçlü başlık hiyerarşisi ve yeniden kullanılabilir bileşenlerden oluşur.
 
 ---
 
@@ -250,19 +257,46 @@ Kampüsteki sorunları fotoğraf ve konum bilgisiyle kaydeden, cihazda saklayan 
 
 [Odev 8 README](./Odev8/akilli-kampus/README.md) · [Ana sayfa](./Odev8/akilli-kampus/app/index.js)
 
+---
+
+# Ödev 9 — FitTrack
+
+**Klasör:** [Odev9/fittrack](./Odev9/fittrack)
+
+Günlük hareketi, antrenmanları ve hedef ilerlemesini takip etmeye yönelik mobil aktivite uygulaması. İlk açılışta ekranları inceleyebilmek için örnek aktiviteler gösterir.
+
+### Öne çıkan özellikler
+
+- Günlük adım, mesafe ve hareket süresi özeti ile adım hedefi ilerlemesi
+- Yürüyüş, koşu ve bisiklet için süre başlatma, duraklatma ve devam ettirme
+- Aktivite sırasında GPS rotası ve mesafe takibi; desteklenmeyen adım sensörleri için elle adım girişi
+- Aktivite geçmişinde kayıtları görüntüleme, düzenleme ve silme
+- Toplam aktivite değerleri, son yedi gün grafiği ve kazanılabilir rozetler
+- İvmeölçer ve jiroskopun canlı X/Y/Z eksen değerleri
+- Profil hedefleri, isteğe bağlı yerel hareket hatırlatması ve örnek verileri yenileme
+
+### Ekran görüntüsü
+
+<p align="center">
+  <img src="./screenshots/odev9.jpeg" alt="FitTrack ana sayfası, aktivite geçmişi, istatistikler, rozetler ve sensör ekranları" width="480">
+</p>
+
+[Odev 9 README](./Odev9/fittrack/README.md) · [Uygulama kodu](./Odev9/fittrack/app/)
+
 ## Uygulamaları Çalıştırma
 
-Örneğin Ödev 6’yı çalıştırmak için:
+Örneğin Ödev 9'u çalıştırmak için:
 
-```bash
-cd Odev6
-npx expo start --clear
+```powershell
+cd .\Odev9\fittrack
+npm install
+npx expo start
 ```
 
 Diğer projeler aynı yapıda çalıştırılır:
 
-```bash
-cd Odev2  # veya Odev3, Odev4, Odev5, Odev7/eticaret-lab
+```powershell
+cd .\Odev2  # veya Odev3, Odev4, Odev5, Odev6, Odev7\eticaret-lab, Odev8\akilli-kampus
 npx expo start --clear
 ```
 
@@ -276,3 +310,7 @@ npx expo start --clear
 - Ionicons
 - FlatList ve TextInput
 - DummyJSON Products API
+- AsyncStorage
+- Expo Location, Sensors ve Notifications
+- React Native Maps
+- Andika ve Marck Script yazı tipleri
