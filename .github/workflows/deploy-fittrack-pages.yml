@@ -25,7 +25,7 @@ jobs:
       run:
         working-directory: Odev9/fittrack
     env:
-      EXPO_BASE_URL: /Mobil-Programlama-Lab-Uygulamalari/Odev9/fittrack
+      EXPO_BASE_URL: /Mobil-Programlama-Lab-Uygulamalari
       EXPO_PUBLIC_FIREBASE_API_KEY: ${{ vars.EXPO_PUBLIC_FIREBASE_API_KEY }}
       EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ vars.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN }}
       EXPO_PUBLIC_FIREBASE_PROJECT_ID: ${{ vars.EXPO_PUBLIC_FIREBASE_PROJECT_ID }}

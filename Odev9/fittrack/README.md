@@ -96,7 +96,7 @@ npm run build:web
 
 ## GitHub Pages
 
-Site adresi: `https://nurdantahsin.github.io/Mobil-Programlama-Lab-Uygulamalari/Odev9/fittrack/`
+Site adresi: `https://nurdantahsin.github.io/Mobil-Programlama-Lab-Uygulamalari/`
 
 Yayınlamak için:
 
@@ -105,7 +105,7 @@ Yayınlamak için:
 3. `nurdantahsin.github.io` alan adını Firebase Authentication’daki **Authorized domains** listesine ekle.
 4. Değişiklikleri `main` dalına gönder. `.github/workflows/deploy-fittrack-pages.yml` web sürümünü derleyip GitHub Pages’e yayımlar; dağıtım durumu deponun **Actions** sekmesinde görünür.
 
-İlk dağıtım için bu adımlar ve GitHub Actions çalışması tamamlanmalıdır; sonrasında yukarıdaki adres açılır. Tarayıcıda aktivite kaydı ve hesap girişi kullanılabilir. Rota haritası, sensörler ve yerel hatırlatmalar mobil uygulama özellikleridir.
+İlk dağıtım için bu adımlar ve GitHub Actions çalışması tamamlanmalıdır; sonrasında yukarıdaki depo adresinde FitTrack açılır. Tarayıcıda aktivite kaydı ve hesap girişi kullanılabilir. Rota haritası, sensörler ve yerel hatırlatmalar mobil uygulama özellikleridir.
 
 ## İzinler ve verilerin saklanması
 

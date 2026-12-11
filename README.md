@@ -262,7 +262,7 @@ Kampüsteki sorunları fotoğraf ve konum bilgisiyle kaydeden, cihazda saklayan 
 # Ödev 9 — FitTrack
 
 **Klasör:** [Odev9/fittrack](./Odev9/fittrack)<br>
-**Web sürümü:** [FitTrack’i GitHub Pages’te aç](https://nurdantahsin.github.io/Mobil-Programlama-Lab-Uygulamalari/Odev9/fittrack/)
+**Web sürümü:** [FitTrack’i GitHub Pages’te aç](https://nurdantahsin.github.io/Mobil-Programlama-Lab-Uygulamalari/)
 
 Günlük hareketi, antrenmanları ve hedef ilerlemesini takip etmeye yönelik Expo mobil ve web uygulaması. Hesap ve aktivite bilgileri Firebase’de kullanıcıya özel saklanır.
 
@@ -283,7 +283,7 @@ Günlük hareketi, antrenmanları ve hedef ilerlemesini takip etmeye yönelik Ex
   <img src="./screenshots/odev9.jpeg" alt="FitTrack ana sayfası, aktivite geçmişi, istatistikler, rozetler ve sensör ekranları" width="480">
 </p>
 
-[Odev 9 README](./Odev9/fittrack/README.md) · [Uygulama kodu](./Odev9/fittrack/app/) · [GitHub Pages web sürümü](https://nurdantahsin.github.io/Mobil-Programlama-Lab-Uygulamalari/Odev9/fittrack/)
+[Odev 9 README](./Odev9/fittrack/README.md) · [Uygulama kodu](./Odev9/fittrack/app/) · [GitHub Pages web sürümü](https://nurdantahsin.github.io/Mobil-Programlama-Lab-Uygulamalari/)
 
 ## Uygulamaları Çalıştırma
 
