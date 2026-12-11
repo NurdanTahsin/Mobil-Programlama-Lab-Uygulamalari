@@ -3,12 +3,12 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BADGES } from '../constants/badges';
 import { Colors, Typography } from '../constants/theme';
-import { useDemoUser } from '../context/DemoContext';
+import { useAuth } from '../context/AuthContext';
 import useFitTrack from '../hooks/useFitTrack';
 import { awardEligibleBadges } from '../services/badgeService';
 
 export default function BadgesScreen() {
-  const { user } = useDemoUser();
+  const { user } = useAuth();
   const { activities, loading, error } = useFitTrack();
   const [unlocked, setUnlocked] = useState([]);
   const [badgeError, setBadgeError] = useState('');

@@ -32,7 +32,7 @@ Expo Go ile terminaldeki QR kodu okutarak uygulamayı telefonda deneyebilirsiniz
 | [6](./Odev6/README.md) | Kampüs Market | Arama, ürün detayı, Context API sepet |
 | [7](./Odev7/eticaret-lab/README.md) | MORA Atelier | Ürün API’si, dinamik rota, sepet yönetimi |
 | [8](./Odev8/akilli-kampus/README.md) | Akıllı Kampüs | Fotoğraf, GPS, yerel bildirimler, harita ve istatistikler |
-| [9](./Odev9/fittrack/README.md) | FitTrack | Aktivite takibi, günlük hedefler, istatistikler ve sensörler |
+| [9](./Odev9/fittrack/README.md) | FitTrack | Firebase hesapları, aktivite takibi, günlük hedefler ve istatistikler |
 
 ---
 
@@ -261,9 +261,10 @@ Kampüsteki sorunları fotoğraf ve konum bilgisiyle kaydeden, cihazda saklayan 
 
 # Ödev 9 — FitTrack
 
-**Klasör:** [Odev9/fittrack](./Odev9/fittrack)
+**Klasör:** [Odev9/fittrack](./Odev9/fittrack)<br>
+**Web sürümü:** [FitTrack’i GitHub Pages’te aç](https://nurdantahsin.github.io/Mobil-Programlama-Lab-Uygulamalari/Odev9/fittrack/)
 
-Günlük hareketi, antrenmanları ve hedef ilerlemesini takip etmeye yönelik mobil aktivite uygulaması. İlk açılışta ekranları inceleyebilmek için örnek aktiviteler gösterir.
+Günlük hareketi, antrenmanları ve hedef ilerlemesini takip etmeye yönelik Expo mobil ve web uygulaması. Hesap ve aktivite bilgileri Firebase’de kullanıcıya özel saklanır.
 
 ### Öne çıkan özellikler
 
@@ -271,6 +272,7 @@ Günlük hareketi, antrenmanları ve hedef ilerlemesini takip etmeye yönelik mo
 - Yürüyüş, koşu ve bisiklet için süre başlatma, duraklatma ve devam ettirme
 - Aktivite sırasında GPS rotası ve mesafe takibi; desteklenmeyen adım sensörleri için elle adım girişi
 - Aktivite geçmişinde kayıtları görüntüleme, düzenleme ve silme
+- E-posta ile kayıt, giriş, şifre sıfırlama ve günlük özeti paylaşma
 - Toplam aktivite değerleri, son yedi gün grafiği ve kazanılabilir rozetler
 - İvmeölçer ve jiroskopun canlı X/Y/Z eksen değerleri
 - Profil hedefleri, isteğe bağlı yerel hareket hatırlatması ve örnek verileri yenileme
@@ -281,7 +283,7 @@ Günlük hareketi, antrenmanları ve hedef ilerlemesini takip etmeye yönelik mo
   <img src="./screenshots/odev9.jpeg" alt="FitTrack ana sayfası, aktivite geçmişi, istatistikler, rozetler ve sensör ekranları" width="480">
 </p>
 
-[Odev 9 README](./Odev9/fittrack/README.md) · [Uygulama kodu](./Odev9/fittrack/app/)
+[Odev 9 README](./Odev9/fittrack/README.md) · [Uygulama kodu](./Odev9/fittrack/app/) · [GitHub Pages web sürümü](https://nurdantahsin.github.io/Mobil-Programlama-Lab-Uygulamalari/Odev9/fittrack/)
 
 ## Uygulamaları Çalıştırma
 

@@ -50,24 +50,68 @@ Arayüz, önceki ödevlerde kullanılan krem, lila ve mor ortak temayı sürdür
 
 - Node.js ve npm
 - Expo Go yüklü bir telefon
+- Firebase projesi
+
+### Firebase kurulumu
+
+PowerShell komutlarını depo kök dizininde çalıştır.
+
+1. Firebase Console’da proje oluştur ve bir **Web uygulaması** ekle.
+2. **Authentication > Sign-in method** bölümünde **Email/Password** girişini etkinleştir.
+3. **Firestore Database** oluştur. `fittrack/firestore.rules` dosyasındaki kuralları Firebase Console’daki Firestore Rules alanına yayımla. Firebase CLI kullanıyorsan:
+
+```powershell
+Push-Location .\Odev9\fittrack
+firebase login
+firebase deploy --only firestore:rules --project <firebase-proje-id>
+Pop-Location
+```
+
+4. `fittrack/.env.example` dosyasını `.env` olarak kopyala ve Firebase Web uygulamasının ayarlarıyla doldur:
+
+```powershell
+Copy-Item .\Odev9\fittrack\.env.example .\Odev9\fittrack\.env
+```
+
+`.env` içindeki `EXPO_PUBLIC_FIREBASE_...` alanlarına Firebase uygulama ayarlarını ekle. Bu değerler mobil uygulamada kullanıldığı için istemci yapılandırmasıdır; Firestore kuralları yine de zorunludur. Gerçek parolaları veya yönetici anahtarlarını uygulama dosyalarına ekleme.
 
 ### Uygulamayı çalıştırma
 
-Depo kök dizininden PowerShell'de:
-
 ```powershell
-cd .\Odev9\fittrack
+Set-Location .\Odev9\fittrack
 npm install
 npx expo start
 ```
 
-Expo Go ile terminalde gösterilen QR kodu okut. Ekran görüntülerindeki örnek aktiviteler ilk açılışta otomatik görünür; örnekleri yeniden yüklemek için **Profil > Örnek verileri yenile** seçeneğini kullan.
+Expo Go ile terminalde gösterilen QR kodu okut. `.env` dosyasını değiştirdikten sonra Expo’yu `npx expo start -c` ile yeniden başlat.
+
+### Kontroller
+
+```powershell
+npm test
+npm run lint
+npm run build
+npm run build:web
+```
+
+## GitHub Pages
+
+Site adresi: `https://nurdantahsin.github.io/Mobil-Programlama-Lab-Uygulamalari/Odev9/fittrack/`
+
+Yayınlamak için:
+
+1. GitHub deposunda **Settings > Pages > Build and deployment > Source** bölümünden **GitHub Actions** seç.
+2. **Settings > Secrets and variables > Actions > Variables** altında `.env.example` içindeki altı `EXPO_PUBLIC_FIREBASE_...` değişkenini ekle. Bu Firebase Web istemci ayarları web paketinde herkese açık olacağından gizli yönetici anahtarı kullanma.
+3. `nurdantahsin.github.io` alan adını Firebase Authentication’daki **Authorized domains** listesine ekle.
+4. Değişiklikleri `main` dalına gönder. `.github/workflows/deploy-fittrack-pages.yml` web sürümünü derleyip GitHub Pages’e yayımlar; dağıtım durumu deponun **Actions** sekmesinde görünür.
+
+İlk dağıtım için bu adımlar ve GitHub Actions çalışması tamamlanmalıdır; sonrasında yukarıdaki adres açılır. Tarayıcıda aktivite kaydı ve hesap girişi kullanılabilir. Rota haritası, sensörler ve yerel hatırlatmalar mobil uygulama özellikleridir.
 
 ## İzinler ve verilerin saklanması
 
 Konum izni yalnızca aktivite takibi başlatıldığında istenir. İzin verilmezse süre takibi kullanılabilir; konum ve mesafe bilgisi alınmaz. Adım sensörü olmayan cihazlarda adım sayısı elle girilebilir. Günlük hatırlatma isteğe bağlıdır ve etkinleştirilirken cihaz bildirim izni sorulur.
 
-Profil, aktiviteler ve rozetler cihazda saklanır. Sensör ekranındaki değerler bilgilendirme amaçlıdır.
+Profil ve aktiviteler giriş yapan kullanıcının Firestore alanında saklanır. Firestore kuralları her kullanıcının yalnızca kendi verilerine erişmesine izin verir. Rozetler, kullanıcı profilindeki kazanılmış rozetler listesine eklenir. Günlük hatırlatmalar cihazda yerel bildirim olarak planlanır. Sensör ekranındaki değerler bilgilendirme amaçlıdır.
 
 ## Tasarım sistemi
 
@@ -83,5 +127,14 @@ Profil, aktiviteler ve rozetler cihazda saklanır. Sensör ekranındaki değerle
 | `components/` | Form alanları ve ortak buton |
 | `constants/theme.js` | Renk paleti, yazı tipleri ve boşluk değerleri |
 | `hooks/` | Aktivite verileri ve antrenman takibi |
-| `services/` | Cihazdaki demo verileri, rozetler ve yerel hatırlatmalar |
+| `services/` | Firebase kurulumu, Firestore işlemleri, rozetler ve yerel hatırlatmalar |
 | `utils/calculations.js` | Aktivite toplamları ve haftalık istatistik hesaplamaları |
+| `firestore.rules` | Kullanıcı verileri için Firestore erişim kuralları |
+
+## Teslim öncesi kullanıcı kontrol listesi
+
+- Firebase projesini oluştur, Email/Password sağlayıcısını etkinleştir ve `.env` değerlerini doldur.
+- Firestore’u oluşturup güvenlik kurallarını yayımla.
+- İki ayrı e-posta hesabıyla kayıt/giriş yaparak her hesabın yalnızca kendi profilini ve aktivitelerini gördüğünü dene.
+- Gerçek telefonda konum izni, rota kaydı, adım sensörü, bildirim izni ve sensör ekranını doğrula. İzin verilmeyen cihaz durumlarını da kontrol et.
+- Ekran görüntülerini, kısa kullanım yönergesini ve dersin istediği yapay zekâ kullanım raporunu teslim dosyalarına ekle.

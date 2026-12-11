@@ -1,15 +1,15 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import PrimaryButton from '../../components/PrimaryButton';
 import { Colors, Typography } from '../../constants/theme';
-import { useDemoUser } from '../../context/DemoContext';
+import { useAuth } from '../../context/AuthContext';
 import useFitTrack from '../../hooks/useFitTrack';
 
 export default function DashboardScreen() {
   const router = useRouter();
-  const { user } = useDemoUser();
+  const { user } = useAuth();
   const { profile, activities, loading, error } = useFitTrack();
   const today = new Date();
   const todayActivities = activities.filter((activity) => {
@@ -32,6 +32,15 @@ export default function DashboardScreen() {
   const stepGoal = profile?.dailyStepGoal || 8000;
   const progressPercent =
     stepGoal > 0 ? Math.min(100, Math.round((todaySteps / stepGoal) * 100)) : 0;
+  const shareDailySummary = async () => {
+    try {
+      await Share.share({
+        message: `FitTrack günlük özetim\n${todaySteps.toLocaleString('tr-TR')} adım · ${todayDistance.toFixed(2)} km · ${todayMinutes} dk\nGünlük hedef: ${progressPercent}%`,
+      });
+    } catch (reason) {
+      Alert.alert('Özet paylaşılamadı', reason.message || 'Lütfen tekrar deneyin.');
+    }
+  };
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={styles.safeArea}>
@@ -113,12 +122,19 @@ export default function DashboardScreen() {
             style={styles.startButton}
             title="＋  Aktivite başlat"
           />
+          <PrimaryButton
+            disabled={loading}
+            onPress={shareDailySummary}
+            style={styles.shareButton}
+            title="Günlük özetimi paylaş"
+            variant="secondary"
+          />
         </View>
 
         <View style={styles.accountCard}>
           <Text style={styles.accountTitle}>Hesap bilgisi</Text>
-          <Text style={styles.accountEmail}>Yerel demo profili</Text>
-          <Text style={styles.accountNote}>Örnek veriler ve değişiklikler bu cihazda saklanır.</Text>
+          <Text style={styles.accountEmail}>{user?.email}</Text>
+          <Text style={styles.accountNote}>Profilin ve aktivitelerin hesabına özel olarak saklanır.</Text>
         </View>
         <PrimaryButton
           onPress={() => router.push('/history')}
@@ -172,6 +188,7 @@ const styles = StyleSheet.create({
   emptyTitle: { color: Colors.text, fontFamily: Typography.bodyBold, fontSize: 16, marginTop: 12 },
   emptyText: { color: Colors.muted, fontFamily: Typography.body, fontSize: 12, lineHeight: 18, marginTop: 5, textAlign: 'center' },
   startButton: { alignSelf: 'stretch', marginTop: 16 },
+  shareButton: { alignSelf: 'stretch', marginTop: 9 },
   progressTrack: { backgroundColor: Colors.surfaceAlt, borderRadius: 8, height: 9, marginTop: 13, overflow: 'hidden', width: '100%' },
   progressFill: { backgroundColor: Colors.primary, borderRadius: 8, height: '100%' },
   historyButton: { marginBottom: 12 },

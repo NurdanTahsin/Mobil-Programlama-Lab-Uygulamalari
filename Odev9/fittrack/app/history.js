@@ -4,17 +4,18 @@ import {
   FlatList,
   Modal,
   Pressable,
+  Share,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import MapView, { Marker, Polyline } from 'react-native-maps';
 import PrimaryButton from '../components/PrimaryButton';
+import RouteMap from '../components/RouteMap';
 import { Colors, Typography } from '../constants/theme';
-import { useDemoUser } from '../context/DemoContext';
-import { deleteActivity, updateActivity, watchUserActivities } from '../services/localDataService';
+import { useAuth } from '../context/AuthContext';
+import { deleteActivity, updateActivity, watchUserActivities } from '../services/firestoreService';
 
 const ACTIVITY_LABELS = {
   walking: 'Yürüyüş',
@@ -29,7 +30,7 @@ function formatDuration(seconds = 0) {
 }
 
 export default function HistoryScreen() {
-  const { user } = useDemoUser();
+  const { user } = useAuth();
   const [activities, setActivities] = useState([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(null);
@@ -37,6 +38,9 @@ export default function HistoryScreen() {
   const [distanceText, setDistanceText] = useState('');
   const [saving, setSaving] = useState(false);
   const [viewingRoute, setViewingRoute] = useState(null);
+  const [filter, setFilter] = useState('all');
+  const filteredActivities =
+    filter === 'all' ? activities : activities.filter((item) => item.activityType === filter);
 
   useEffect(() => {
     const unsubscribe = watchUserActivities(
@@ -95,6 +99,20 @@ export default function HistoryScreen() {
     ]);
   };
 
+  const shareActivity = async (item) => {
+    const type = ACTIVITY_LABELS[item.activityType] || 'Aktivite';
+    const date = item.startedAt
+      ? new Date(item.startedAt).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' })
+      : 'Tarih bilgisi yok';
+    try {
+      await Share.share({
+        message: `${type} · ${date}\n${formatDuration(item.durationSeconds)} · ${Number(item.distanceKm || 0).toFixed(2)} km · ${Number(item.steps || 0).toLocaleString('tr-TR')} adım\nFitTrack`,
+      });
+    } catch (error) {
+      Alert.alert('Paylaşım açılamadı', error.message || 'Lütfen tekrar deneyin.');
+    }
+  };
+
   const renderItem = ({ item }) => {
     const startedAt = item.startedAt ? new Date(item.startedAt) : null;
     const dateLabel =
@@ -119,6 +137,9 @@ export default function HistoryScreen() {
           <Text style={styles.stat}>↗ {Number(item.distanceKm || 0).toFixed(2)} km</Text>
         </View>
         <View style={styles.actions}>
+          <Pressable accessibilityRole="button" onPress={() => shareActivity(item)} style={styles.actionButton}>
+            <Text style={styles.actionText}>Paylaş</Text>
+          </Pressable>
           {item.route?.length > 0 && (
             <Pressable
               accessibilityRole="button"
@@ -145,6 +166,26 @@ export default function HistoryScreen() {
         <Text style={styles.eyebrow}>KENDİ İLERLEMEN</Text>
         <Text style={styles.heading}>Aktivite geçmişi</Text>
         <Text style={styles.intro}>Kayıtlarını düzenleyebilir veya silebilirsin.</Text>
+        <View accessibilityRole="tablist" style={styles.filters}>
+          {[
+            { key: 'all', label: 'Tümü' },
+            { key: 'walking', label: 'Yürüyüş' },
+            { key: 'running', label: 'Koşu' },
+            { key: 'cycling', label: 'Bisiklet' },
+          ].map((item) => (
+            <Pressable
+              accessibilityRole="tab"
+              accessibilityState={{ selected: filter === item.key }}
+              key={item.key}
+              onPress={() => setFilter(item.key)}
+              style={[styles.filterChip, filter === item.key && styles.selectedFilter]}
+            >
+              <Text style={[styles.filterText, filter === item.key && styles.selectedFilterText]}>
+                {item.label}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
         {loading ? (
           <Text style={styles.emptyText}>Aktiviteler yükleniyor…</Text>
         ) : activities.length === 0 ? (
@@ -155,10 +196,16 @@ export default function HistoryScreen() {
         ) : (
           <FlatList
             contentContainerStyle={styles.list}
-            data={activities}
+            data={filteredActivities}
             keyExtractor={(item) => item.id}
             renderItem={renderItem}
             showsVerticalScrollIndicator={false}
+            ListEmptyComponent={
+              <View style={styles.emptyCard}>
+                <Text style={styles.emptyTitle}>Bu türde kayıt yok</Text>
+                <Text style={styles.emptyText}>Başka bir aktivite türü seçebilir veya yeni bir kayıt ekleyebilirsin.</Text>
+              </View>
+            }
           />
         )}
       </View>
@@ -194,30 +241,7 @@ export default function HistoryScreen() {
         <View style={styles.modalBackdrop}>
           <View style={styles.routeModal}>
             <Text style={styles.modalTitle}>Kaydedilen rota</Text>
-            {viewingRoute?.length > 0 && (
-              <MapView
-                initialRegion={{
-                  ...viewingRoute[viewingRoute.length - 1],
-                  latitudeDelta: 0.012,
-                  longitudeDelta: 0.012,
-                }}
-                region={{
-                  ...viewingRoute[viewingRoute.length - 1],
-                  latitudeDelta: 0.012,
-                  longitudeDelta: 0.012,
-                }}
-                style={styles.routeMap}
-                toolbarEnabled={false}
-              >
-                <Marker coordinate={viewingRoute[0]} title="Başlangıç" />
-                {viewingRoute.length > 1 && (
-                  <>
-                    <Polyline coordinates={viewingRoute} strokeColor={Colors.primary} strokeWidth={4} />
-                    <Marker coordinate={viewingRoute[viewingRoute.length - 1]} title="Bitiş" pinColor={Colors.success} />
-                  </>
-                )}
-              </MapView>
-            )}
+            <RouteMap route={viewingRoute} style={styles.routeMap} />
             <Pressable accessibilityRole="button" onPress={() => setViewingRoute(null)} style={styles.cancel}>
               <Text style={styles.cancelText}>Kapat</Text>
             </Pressable>
@@ -234,6 +258,11 @@ const styles = StyleSheet.create({
   eyebrow: { color: Colors.primary, fontFamily: Typography.bodyBold, fontSize: 10, letterSpacing: 1 },
   heading: { color: Colors.text, fontFamily: Typography.bodyBold, fontSize: 22, marginTop: 4 },
   intro: { color: Colors.muted, fontFamily: Typography.body, fontSize: 12, marginBottom: 16, marginTop: 4 },
+  filters: { flexDirection: 'row', gap: 7, marginBottom: 12 },
+  filterChip: { alignItems: 'center', backgroundColor: Colors.surfaceAlt, borderColor: Colors.border, borderRadius: 13, borderWidth: 1, flex: 1, justifyContent: 'center', minHeight: 39, paddingHorizontal: 4 },
+  selectedFilter: { backgroundColor: Colors.deep, borderColor: Colors.deep },
+  filterText: { color: Colors.text, fontFamily: Typography.bodyBold, fontSize: 9 },
+  selectedFilterText: { color: Colors.surfaceAlt },
   list: { gap: 11, paddingBottom: 25 },
   card: { backgroundColor: Colors.surfaceAlt, borderColor: Colors.border, borderRadius: 18, borderWidth: 1, padding: 14 },
   cardHeader: { alignItems: 'center', flexDirection: 'row' },

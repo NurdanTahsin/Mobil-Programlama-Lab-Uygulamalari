@@ -1,20 +1,21 @@
 import React, { useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { Alert, Platform, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Typography } from '../constants/theme';
-import { useDemoUser } from '../context/DemoContext';
+import { useAuth } from '../context/AuthContext';
 import useFitTrack from '../hooks/useFitTrack';
 import { cancelDailyReminder, scheduleDailyReminder } from '../services/notificationService';
-import { resetDemoData, updateUserProfile } from '../services/localDataService';
+import { updateUserProfile } from '../services/firestoreService';
 import PrimaryButton from '../components/PrimaryButton';
 
 export default function ProfileScreen() {
-  const { user } = useDemoUser();
+  const { user, logout } = useAuth();
   const { profile, loading, error } = useFitTrack();
   const [name, setName] = useState(null);
   const [goal, setGoal] = useState(null);
   const [saving, setSaving] = useState(false);
   const [notificationBusy, setNotificationBusy] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   const saveProfile = async () => {
     const displayName = (name ?? profile?.displayName ?? user.displayName ?? '').trim();
@@ -74,22 +75,22 @@ export default function ProfileScreen() {
     }
   };
 
-  const restoreSampleData = () => {
-    Alert.alert('Örnek veriler yenilensin mi?', 'Bu cihazdaki FitTrack demo kayıtları silinip örnek veriler yeniden yüklenir.', [
+  const confirmLogout = () => {
+    Alert.alert('Çıkış yapılsın mı?', 'Bu cihazda FitTrack hesabından çıkış yapacaksın.', [
       { text: 'Vazgeç', style: 'cancel' },
       {
-        text: 'Yenile',
+        text: 'Çıkış yap',
         onPress: async () => {
+          setLoggingOut(true);
           try {
             if (profile?.notificationPreferences?.dailyReminder) {
               await cancelDailyReminder(user.uid);
             }
-            await resetDemoData();
-            setName(null);
-            setGoal(null);
-            Alert.alert('Örnek veriler yenilendi', 'FitTrack demo ekranları başlangıç durumuna döndü.');
+            await logout();
           } catch (reason) {
-            Alert.alert('Veriler yenilenemedi', reason.message || 'Lütfen tekrar deneyin.');
+            Alert.alert('Çıkış yapılamadı', reason.message || 'Lütfen tekrar deneyin.');
+          } finally {
+            setLoggingOut(false);
           }
         },
       },
@@ -127,26 +128,40 @@ export default function ProfileScreen() {
           <PrimaryButton disabled={saving || loading} onPress={saveProfile} title={saving ? 'Kaydediliyor…' : 'Profili kaydet'} />
         </View>
 
-        <View style={styles.preferenceRow}>
-          <View style={styles.preferenceText}>
-            <Text style={styles.preferenceTitle}>Günlük hatırlatma</Text>
-            <Text style={styles.note}>Her akşam 20.00’de cihazında yerel bildirim al.</Text>
+        {Platform.OS === 'web' ? (
+          <View style={styles.preferenceRow}>
+            <View style={styles.preferenceText}>
+              <Text style={styles.preferenceTitle}>Günlük hatırlatma</Text>
+              <Text style={styles.note}>Yerel hatırlatmalar mobil uygulamada kullanılabilir.</Text>
+            </View>
           </View>
-          <Switch
-            accessibilityLabel="Günlük hareket hatırlatması"
-            disabled={notificationBusy || loading}
-            onValueChange={toggleReminder}
-            trackColor={{ false: Colors.border, true: Colors.primary }}
-            value={dailyReminderEnabled}
-          />
-        </View>
+        ) : (
+          <View style={styles.preferenceRow}>
+            <View style={styles.preferenceText}>
+              <Text style={styles.preferenceTitle}>Günlük hatırlatma</Text>
+              <Text style={styles.note}>Her akşam 20.00’de cihazında yerel bildirim al.</Text>
+            </View>
+            <Switch
+              accessibilityLabel="Günlük hareket hatırlatması"
+              disabled={notificationBusy || loading}
+              onValueChange={toggleReminder}
+              trackColor={{ false: Colors.border, true: Colors.primary }}
+              value={dailyReminderEnabled}
+            />
+          </View>
+        )}
 
         <View style={styles.account}>
-          <Text style={styles.accountLabel}>Çalışma biçimi</Text>
-          <Text style={styles.accountValue}>Çevrimdışı demo · Firebase gerekmez</Text>
-          <Text style={styles.note}>Aktiviteler ve profil bilgileri yalnızca bu cihazda saklanır.</Text>
+          <Text style={styles.accountLabel}>Hesap e-postası</Text>
+          <Text style={styles.accountValue}>{user.email}</Text>
+          <Text style={styles.note}>Profilin ve aktivitelerin hesabına özel olarak saklanır.</Text>
         </View>
-        <PrimaryButton onPress={restoreSampleData} title="Örnek verileri yenile" variant="secondary" />
+        <PrimaryButton
+          disabled={loggingOut}
+          onPress={confirmLogout}
+          title={loggingOut ? 'Çıkış yapılıyor…' : 'Hesaptan çıkış yap'}
+          variant="secondary"
+        />
       </ScrollView>
     </SafeAreaView>
   );

@@ -10,11 +10,11 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import MapView, { Marker, Polyline } from 'react-native-maps';
 import PrimaryButton from '../components/PrimaryButton';
+import RouteMap from '../components/RouteMap';
 import { Colors, Typography } from '../constants/theme';
-import { useDemoUser } from '../context/DemoContext';
-import { addActivity } from '../services/localDataService';
+import { useAuth } from '../context/AuthContext';
+import { addActivity } from '../services/firestoreService';
 import useWorkout from '../hooks/useWorkout';
 
 const TYPES = [
@@ -32,7 +32,7 @@ function formatDuration(totalSeconds) {
 
 export default function ActivityScreen() {
   const router = useRouter();
-  const { user } = useDemoUser();
+  const { user } = useAuth();
   const workout = useWorkout();
   const [saving, setSaving] = useState(false);
   const [pendingSession, setPendingSession] = useState(null);
@@ -42,14 +42,14 @@ export default function ActivityScreen() {
     try {
       await addActivity(user.uid, session);
       setPendingSession(null);
-      Alert.alert('Aktivite kaydedildi', 'Güzel iş! Aktivite bu cihaza eklendi.', [
+      Alert.alert('Aktivite kaydedildi', 'Güzel iş! Aktivite hesabına eklendi.', [
         { text: 'Tamam', onPress: () => router.back() },
       ]);
     } catch (error) {
       setPendingSession(session);
       Alert.alert(
         'Kayıt tamamlanamadı',
-        `Aktivite henüz hesabına kaydedilmedi. Bağlantını kontrol edip yeniden deneyebilirsin. ${error.message}`
+        `Aktivite henüz hesabına kaydedilmedi. Bağlantını kontrol edip yeniden deneyebilirsin. ${error.message || ''}`
       );
     } finally {
       setSaving(false);
@@ -69,15 +69,6 @@ export default function ActivityScreen() {
   const activityLabel =
     TYPES.find((item) => item.key === workout.activityType)?.label || 'Aktivite';
   const isActive = workout.status !== 'idle';
-  const lastRoutePoint = workout.route[workout.route.length - 1];
-  const routeRegion = lastRoutePoint
-    ? {
-        ...lastRoutePoint,
-        latitudeDelta: 0.012,
-        longitudeDelta: 0.012,
-      }
-    : undefined;
-
   return (
     <SafeAreaView edges={['bottom', 'left', 'right']} style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
@@ -129,22 +120,7 @@ export default function ActivityScreen() {
         {workout.route.length > 0 ? (
           <View style={styles.mapCard}>
             <Text style={styles.mapTitle}>Canlı rota</Text>
-            <MapView
-              accessibilityLabel="Aktivite GPS rotası"
-              initialRegion={routeRegion}
-              region={routeRegion}
-              rotateEnabled={false}
-              style={styles.map}
-              toolbarEnabled={false}
-            >
-              <Marker coordinate={workout.route[0]} title="Başlangıç" />
-              {workout.route.length > 1 && (
-                <>
-                  <Polyline coordinates={workout.route} strokeColor={Colors.primary} strokeWidth={4} />
-                  <Marker coordinate={lastRoutePoint} title="Mevcut konum" pinColor={Colors.success} />
-                </>
-              )}
-            </MapView>
+            <RouteMap route={workout.route} style={styles.map} />
           </View>
         ) : null}
 

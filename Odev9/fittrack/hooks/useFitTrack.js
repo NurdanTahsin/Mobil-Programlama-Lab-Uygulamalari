@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { useDemoUser } from '../context/DemoContext';
-import { watchUserActivities, watchUserProfile } from '../services/localDataService';
+import { useAuth } from '../context/AuthContext';
+import { watchUserActivities, watchUserProfile } from '../services/firestoreService';
 
 export default function useFitTrack() {
-  const { user } = useDemoUser();
+  const { user } = useAuth();
   const [profile, setProfile] = useState(null);
   const [activities, setActivities] = useState([]);
   const [loading, setLoading] = useState(true);
